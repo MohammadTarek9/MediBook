@@ -1,16 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'app.dart';
+import 'data/sqflite_appointment_store.dart';
+import 'firebase_options.dart';
+import 'services/firebase_auth_service.dart';
+import 'services/http_doctor_api.dart';
 
-void main() {
-  runApp(const MainApp());
-}
+Future<void> main() async {
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform
+  );
 
-  @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(body: Center(child: Text('Hello World!'))),
-    );
-  }
+  runApp(
+    MediBookApp(
+      auth: FirebaseAuthService(),
+      api: HttpDoctorApi(),
+      store: SqfliteAppointmentStore()
+    )
+  );
+
+  
 }
