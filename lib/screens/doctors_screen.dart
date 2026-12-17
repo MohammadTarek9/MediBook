@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import '../contract/keys.dart';
 import '../contract/service_scope.dart';
