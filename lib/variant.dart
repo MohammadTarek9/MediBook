@@ -1,3 +1,3 @@
 const String phonePrefix = '010';
 
-const bool sortDesc = false;
+const bool sortNewestFirst = false;
